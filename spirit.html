@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japanese Spirit</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0d0d0d;
+      color: #d4af37;
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }.container {
+  width: 90%;
+  max-width: 420px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+  text-align: center;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+p {
+  color: #ccc;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  margin-bottom: 20px;
+  background: #222;
+  color: white;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #d4af37;
+  color: black;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.result {
+  margin-top: 35px;
+  display: none;
+  animation: fadeIn 0.6s ease;
+}
+
+.kanji {
+  font-size: 72px;
+  margin-bottom: 10px;
+}
+
+.english {
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.message {
+  color: #eee;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-top: 15px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>日本魂</h1>
+    <p>Enter your name and discover your Japanese spirit.</p><input type="text" id="nameInput" placeholder="Enter your name" />
+
+<button onclick="analyzeName()">Reveal My Spirit</button>
+
+<div class="result" id="resultBox">
+  <div class="kanji" id="kanji"></div>
+  <div class="english" id="english"></div>
+  <div class="message" id="message"></div>
+</div>
+
+  </div>  <script>
+    const spirits = [
+      {
+        kanji: "龍",
+        english: "DRAGON",
+        message: "Strong. Fearless. A leader who walks forward."
+      },
+      {
+        kanji: "風",
+        english: "WIND",
+        message: "Free and always moving toward new horizons."
+      },
+      {
+        kanji: "侍",
+        english: "SAMURAI",
+        message: "You carry strong will and quiet determination."
+      },
+      {
+        kanji: "月",
+        english: "MOON",
+        message: "Calm, reflective, and deeply intuitive."
+      },
+      {
+        kanji: "炎",
+        english: "FIRE",
+        message: "Passionate energy burns brightly within you."
+      },
+      {
+        kanji: "水",
+        english: "WATER",
+        message: "Flexible, flowing, and adaptable to any path."
+      },
+      {
+        kanji: "光",
+        english: "LIGHT",
+        message: "You naturally inspire hope and positivity."
+      },
+      {
+        kanji: "影",
+        english: "SHADOW",
+        message: "Quiet wisdom and depth guide your journey."
+      },
+      {
+        kanji: "道",
+        english: "PATH",
+        message: "A traveler always seeking growth and meaning."
+      },
+      {
+        kanji: "心",
+        english: "HEART",
+        message: "Kindness and emotional strength define you."
+      }
+    ];
+
+    function analyzeName() {
+      const name = document.getElementById("nameInput").value.toUpperCase().trim();
+
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+
+      let total = 0;
+
+      for (let i = 0; i < name.length; i++) {
+        const charCode = name.charCodeAt(i);
+
+        if (charCode >= 65 && charCode <= 90) {
+          total += charCode - 64;
+        }
+      }
+
+      const result = spirits[total % 10];
+
+      document.getElementById("kanji").textContent = result.kanji;
+      document.getElementById("english").textContent = result.english;
+      document.getElementById("message").textContent = result.message;
+
+      document.getElementById("resultBox").style.display = "block";
+    }
+  </script></body>
+</html>
